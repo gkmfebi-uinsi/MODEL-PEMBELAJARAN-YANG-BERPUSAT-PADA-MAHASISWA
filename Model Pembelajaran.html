@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Model Pembelajaran</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&family=Patrick+Hand&display=swap">
+<meta name="claude:search" content="Model Pembelajaran (UPM GKM FEBI UINSI) adalah simulasi animasi delapan model pembelajaran untuk mahasiswa, seperti Problem-Based Learning, Case Method, Flipped Classroom, dan Jigsaw. Pengguna memilih model lalu melihat tahapan, peran dosen dan mahasiswa, serta tata letak kelas yang berubah mulus.">
+<style>
+:root{--bg:#FAF8F5;--card:#fff;--ink:#2B272C;--mut:#6b646c;--line:#2B272C;--stage1:#fff;--stage2:#fff;--dot:#2B272C14;--gold:#b8404c}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden}
+svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;vertical-align:-5px;flex:none}
+body{background:var(--bg);color:var(--ink);font:16px/1.3 "Patrick Hand",system-ui,sans-serif}
+.wrap{height:100vh;height:100dvh;max-width:1180px;margin:0 auto;padding:10px}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid #6c7bf0;outline-offset:2px}
+h1,h2,h3{line-height:1.2;margin:0}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main class="wrap">
+
+<section id="home">
+<style>
+#home{height:100%;display:flex;flex-direction:column;gap:10px;overflow:auto}
+.hero{background:linear-gradient(125deg,#141c46,#33419a 60%,#5a4bc4);color:#fff;border-radius:20px;padding:16px 18px}
+.hero h1{font-size:clamp(23px,4.5vw,34px);letter-spacing:-.02em}
+.hero p{margin:4px 0 0;opacity:.85}
+.chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;flex:none}
+.chip{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:6px 13px;font-size:13px;white-space:nowrap}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+#menu{flex:1;min-height:0;display:grid;gap:8px;grid-template-columns:1fr 1fr;grid-template-rows:repeat(4,minmax(96px,1fr))}
+@media(min-width:760px){#menu{grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(2,minmax(140px,260px));gap:14px}}
+.mc{position:relative;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:10px 12px;text-align:left;display:flex;flex-direction:column;justify-content:center;gap:4px;overflow:hidden;box-shadow:0 4px 14px rgba(20,27,60,.06);transition:transform .2s,box-shadow .2s,opacity .25s;animation:up .45s both}
+.mc:hover{transform:translateY(-3px);box-shadow:0 12px 26px rgba(20,27,60,.16);border-color:var(--c)}
+.mc::after{content:"";position:absolute;right:-30px;top:-30px;width:90px;height:90px;border-radius:50%;background:var(--c);opacity:.1}
+@keyframes up{from{opacity:0;transform:translateY(10px)}}
+.mc svg{flex:none;width:40px;height:40px;background:linear-gradient(135deg,color-mix(in srgb,var(--c) 75%,#fff),var(--c));border-radius:12px;padding:8px}
+.mc b{font-size:14.5px;line-height:1.2}
+.mc span{font-size:12px;color:var(--mut);line-height:1.3}
+.mc.dim{opacity:.25}
+@media(min-width:760px){.mc{padding:20px;gap:10px}.mc svg{width:60px;height:60px;border-radius:18px;padding:12px}.mc b{font-size:18px}.mc span{font-size:14px}}
+@media(max-height:640px) and (max-width:759px){.mc span{display:none}.hero p{display:none}.hero{padding:10px 16px}}
+</style>
+<header class="hero"><div><div class="brand"><span></span>STUDIO PEDAGOGI</div><h1>Model Pembelajaran</h1><div class="org">UPM GKM FEBI UINSI</div><p>8 model pembelajaran, disimulasikan tahap demi tahap.</p></div>
+</header>
+<div class="chips" id="chips" role="group" aria-label="Saring menurut tujuan mengajar"></div>
+<div id="menu"></div>
+</section>
+
+<section id="sim" hidden>
+<style>
+#sim{height:100%;display:grid;gap:8px;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr) auto auto;grid-template-areas:"top" "steps" "stage" "card" "ctl"}
+.top{grid-area:top;display:flex;gap:10px;align-items:center}
+.ib{border:1px solid var(--line);background:var(--card);border-radius:12px;height:40px;min-width:40px;padding:0 12px;white-space:nowrap}
+.top>div{flex:1;min-width:0}
+.top h2{font-size:clamp(16px,4.4vw,23px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top small{display:block;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.steps{grid-area:steps;display:flex;gap:5px}
+.steps button{flex:1;min-width:0;border:0;background:none;padding:0;text-align:left;font-size:11px;color:var(--mut)}
+.steps i{display:block;height:6px;border-radius:4px;background:linear-gradient(90deg,var(--c) var(--p,0%),var(--line) var(--p,0%));margin-bottom:3px}
+.steps span{display:block;text-align:center;font-weight:700}
+.steps [aria-current=step]{color:var(--c)}
+.stage{grid-area:stage;min-height:0;border:1px solid var(--line);border-radius:22px;overflow:hidden;background:radial-gradient(circle,var(--dot) 1px,transparent 1.5px) 0 0/18px 18px,linear-gradient(var(--stage1),var(--stage2));box-shadow:0 8px 24px rgba(20,27,60,.08)}
+#scene{display:block;width:100%;height:100%;touch-action:pan-y}
+#scene text{fill:var(--ink);font-family:inherit;text-anchor:middle}
+.card{grid-area:card;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:11px 13px;max-height:36vh;overflow:auto}
+.head{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.card h3{font-size:17px}
+.time{font-size:12px;color:var(--mut);white-space:nowrap}
+#sdesc{margin:3px 0 8px}
+.roles{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.role{border-radius:12px;padding:7px 9px;font-size:12.5px;line-height:1.35;background:color-mix(in srgb,var(--c) 11%,transparent)}
+.role.d{background:rgba(224,137,43,.14)}
+.role b{display:block;font-size:11.5px;margin-bottom:2px;color:var(--c)}
+.role.d b{color:#c2721b}
+.ctl{grid-area:ctl;display:flex;gap:8px}
+.ctl button{height:46px;border:1px solid var(--line);background:var(--card);border-radius:14px;min-width:52px;font-size:17px}
+.ctl #play{flex:1;background:var(--c);border-color:var(--c);color:#fff;font-weight:700;font-size:15px}
+.ctl #speed{font-size:14px}
+#flow{display:none}
+@media(min-width:860px){
+#sim{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);grid-template-rows:auto auto auto minmax(0,1fr) auto;grid-template-areas:"top top" "stage steps" "stage card" "stage flow" "stage ctl";column-gap:16px}
+.card{max-height:none;padding:18px}.card h3{font-size:22px}#sdesc{font-size:16px}.role{font-size:14px;padding:11px 13px}
+#flow{display:block;grid-area:flow;list-style:none;margin:0;padding:6px;overflow:auto;min-height:0}
+}
+#flow button,.sheet li button{display:flex;gap:10px;width:100%;border:0;background:none;text-align:left;padding:6px 8px;border-radius:10px;align-items:center}
+#flow b,.sheet li b{flex:none;width:24px;height:24px;border-radius:50%;background:var(--line);display:grid;place-items:center;font-size:12px}
+#flow button span,.sheet li span{flex:1}
+#flow small,.sheet li small{color:var(--mut)}
+#flow [aria-current=step]{background:var(--card);font-weight:700}
+#flow [aria-current=step] b{background:var(--c);color:#fff}
+.shade{position:fixed;inset:0;background:rgba(8,10,25,.55);display:flex;align-items:flex-end;justify-content:center;z-index:5}
+.sheet{background:var(--card);width:100%;max-width:560px;max-height:88%;border-radius:22px 22px 0 0;padding:14px 16px 16px;display:flex;flex-direction:column;gap:10px;animation:rise .3s both}
+@keyframes rise{from{transform:translateY(40px);opacity:0}}
+@media(min-width:700px){.shade{align-items:center}.sheet{border-radius:22px}}
+.tabs{display:flex;gap:6px}
+.tabs button{flex:1;border:0;background:var(--bg);border-radius:10px;padding:7px 4px;font-size:13px}
+.tabs button[aria-selected=true]{background:var(--c);color:#fff;font-weight:700}
+#pane{overflow:auto;min-height:0}
+.sheet ol{list-style:none;margin:0;padding:0}
+em{font-style:normal}
+@media(max-width:480px){#guide em{display:none}.top h2{white-space:normal;font-size:15.5px}.top small{font-size:12px}}
+dl{margin:0}dt{font-weight:700;margin-top:8px}dd{margin:0;color:var(--mut)}
+</style>
+<div class="top">
+<button class="ib" id="back" aria-label="Kembali ke menu"></button>
+<div><h2 id="mname"></h2><small id="mtag"></small></div>
+<button class="ib" id="full" aria-label="Layar penuh" hidden></button><button class="ib" id="guide" aria-label="Panduan"></button>
+</div>
+<div class="steps" id="steps"></div>
+<div class="stage">
+<svg id="scene" viewBox="0 12 400 410" role="img" aria-label="Animasi tata letak kelas">
+<g class="wob"><g id="gBox"></g></g><g id="gRing"></g><g id="gLink"></g>
+<g class="wob"><g id="gShape"><circle id="ring" r="60" opacity=".14"/><circle id="halo" r="46" stroke="#2B272C" stroke-width="3" class="l" pathLength="1"/><g transform="scale(.6)"><path id="morph" fill="#fff" stroke="#2B272C" stroke-width="5" stroke-linejoin="round" pathLength="1"/><circle id="qdot" cx="0" cy="34" r="8" fill="#fff" stroke="#2B272C" stroke-width="4"/></g></g></g>
+<rect id="pill" y="121" height="24" rx="9" fill="#fff" stroke="#2B272C" stroke-width="2.5"/>
+<text id="cap" font-size="17"></text>
+<g class="wob"><g id="gStu"></g></g><g id="gBub"></g>
+</svg>
+</div>
+<div class="card" aria-live="polite">
+<div class="head"><h3 id="stitle"></h3><span class="time" id="stime"></span></div>
+<div id="sdesc"></div>
+<div class="roles"><div class="role d"><b>DOSEN</b><span id="sd"></span></div><div class="role"><b>MAHASISWA</b><span id="sm"></span></div></div>
+</div>
+<ol id="flow"></ol>
+<div class="ctl">
+<button id="prev" aria-label="Tahap sebelumnya"></button>
+<button id="play"></button>
+<button id="next" aria-label="Tahap berikutnya"></button>
+<button id="speed" aria-label="Ubah kecepatan">1×</button>
+</div>
+<div class="shade" id="shade" hidden>
+<div class="sheet" role="dialog" aria-modal="true" aria-label="Panduan model">
+<div class="head"><h3>Panduan mengajar</h3><button class="ib" id="close" aria-label="Tutup"></button></div>
+<div class="tabs" id="tabs" role="tablist"></div>
+<div id="pane"></div>
+</div>
+</div>
+</section>
+<style>
+.wrap{padding:12px}
+h1,h2,h3,.mc b,.ctl #play,.role b,dt{font-family:"Luckiest Guy",Impact,sans-serif;font-weight:400;letter-spacing:.5px}
+.hero{display:block;background:none;color:var(--ink);padding:2px;text-align:center;border-radius:0}
+.brand{display:none}
+.hero h1,.top h2{color:#E8707A;-webkit-text-stroke:1px var(--ink);text-shadow:2px 2px 0 var(--ink)}
+.hero h1{font-size:clamp(32px,6vw,52px)}
+.hero p{opacity:1;color:#b8404c;font-size:18px;margin:0}
+.chip{border:2px solid var(--ink);border-radius:12px 9px 13px 8px;font-size:15px;padding:4px 12px}
+.chip[aria-pressed=true]{background:#fbe3a1;color:var(--ink)}
+#home .chips{padding-bottom:2px}
+.mc,.card,.stage,.ib,.ctl button,.sheet{border:2.5px solid var(--ink);border-radius:18px 12px 20px 11px}
+.mc{background:#fff;box-shadow:4px 4px 0 color-mix(in srgb,var(--c) 55%,#fff)}
+.mc:hover{box-shadow:7px 7px 0 var(--c);border-color:var(--ink);transform:translate(-2px,-3px) rotate(-.6deg)}
+.mc::after{display:none}
+.mc b{font-size:17px;line-height:1.1}
+.mc span{font-size:14px;line-height:1.15}
+.mc .ic{background:var(--c);border:2.5px solid var(--ink);border-radius:11px 8px 12px 7px;box-shadow:none;width:36px;height:36px;padding:5px}
+.mc .ic path,.mc .ic circle{fill:#fff;stroke:var(--ink);stroke-width:6;stroke-linejoin:round}
+.mc .pv{filter:url(#f1)}
+#menu{padding:0 6px 6px 0}
+@media(min-width:760px){.mc b{font-size:22px}.mc span{font-size:17px}}
+.ib{background:#fff;box-shadow:2px 2px 0 var(--ink)}
+.top h2{font-size:clamp(19px,4.6vw,28px)}
+.top small{font-size:15px}
+.steps i{height:10px;border:2px solid var(--ink)}
+.steps span{font-size:14px}
+.steps [aria-current=step]{color:var(--ink)}
+.stage{background:#fff;box-shadow:5px 5px 0 color-mix(in srgb,var(--c) 45%,#fff)}
+.card{background:#D5EAF0;box-shadow:5px 5px 0 #aecfdb;padding:10px 13px}
+.card h3{font-size:19px}
+.time{color:#8f2f3a;font-size:15px}
+#sdesc{color:var(--ink);font-size:17px;margin:2px 0 7px}
+.role{background:#FFF3E6;border:2px solid var(--ink);border-radius:12px 9px 13px 8px;font-size:15.5px;line-height:1.2}
+.role.d{background:#fdeac0}
+.role b,.role.d b{color:#b8404c;font-size:13px}
+.ctl button{height:48px;box-shadow:3px 3px 0 var(--ink);background:#fff}
+.ctl button:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.ctl #play{background:var(--c);color:#fff;font-size:18px;-webkit-text-stroke:.6px var(--ink);text-shadow:2px 2px 0 var(--ink);border:2.5px solid var(--ink);box-shadow:3px 3px 0 var(--ink)}
+#flow button{font-size:18px}
+#flow b,.sheet li b{border:2px solid var(--ink);background:#fff}
+#flow [aria-current=step]{background:#FFF3E6}
+.shade{background:#2B272C80;backdrop-filter:none}
+.sheet{box-shadow:6px 6px 0 var(--ink)}
+.tabs button{border:2px solid var(--ink);background:#fff}
+.tabs button[aria-selected=true]{background:#fbe3a1;color:var(--ink)}
+dt{color:#b8404c;font-size:15px;text-transform:none}
+dd{font-size:18px;line-height:1.25}
+.sheet li button{font-size:17px}
+.mc .pv{position:absolute;right:6px;top:6px;width:68px;height:44px;padding:0;background:none;border-radius:0}
+.mc .ic{position:absolute;left:10px;top:10px}
+.mc{justify-content:flex-end;padding:8px 10px}
+.mc b{font-size:15.5px;position:relative}
+.mc span{font-size:13.5px;position:relative}
+@media(max-width:759px){.mc span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;flex:none}}
+@media(max-height:640px) and (max-width:759px){.mc span{display:none}.mc b{font-size:14px}.mc .ic{width:30px;height:30px;top:8px}.mc .pv{width:60px;height:44px}}
+@media(min-width:760px){.mc{justify-content:flex-start;padding:16px}.mc .pv{position:static;order:-1;width:100%;height:auto;flex:1;min-height:0}.mc .ic{left:14px;top:14px}.mc b{font-size:21px}.mc span{font-size:17px}}
+.steps i{background:linear-gradient(90deg,var(--c) var(--p,0%),#fff var(--p,0%))}
+.ctl #play{white-space:nowrap;font-size:16px}
+.hero h1{font-size:clamp(25px,7.4vw,52px);white-space:nowrap}
+.org{display:inline-block;margin:6px 0 4px;padding:2px 14px;background:#fbe3a1;border:2px solid var(--ink);border-radius:12px 9px 13px 8px;font:400 15px "Luckiest Guy",Impact,sans-serif;letter-spacing:1px}
+@media(max-width:759px) and (max-height:760px){.hero p{display:none}.mc{padding:6px 10px}.mc .ic{width:30px;height:30px;top:7px}.mc b{font-size:14.5px}.mc span{font-size:12.5px;-webkit-line-clamp:1}}
+/* garis tergambar */
+.draw .l{stroke-dasharray:1;animation:dr 1.1s both}
+@keyframes dr{from{stroke-dashoffset:1;fill-opacity:0}to{stroke-dashoffset:0;fill-opacity:1}}
+</style>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="f1" filterUnits="userSpaceOnUse" x="-20" y="-20" width="460" height="480"><feTurbulence baseFrequency=".03" seed="7"/><feDisplacementMap in="SourceGraphic" scale="2.6" xChannelSelector="R" yChannelSelector="G"/></filter><filter id="f2" filterUnits="userSpaceOnUse" x="-20" y="-20" width="460" height="480"><feTurbulence baseFrequency=".03" seed="14"/><feDisplacementMap in="SourceGraphic" scale="2.6" xChannelSelector="R" yChannelSelector="G"/></filter><filter id="f3" filterUnits="userSpaceOnUse" x="-20" y="-20" width="460" height="480"><feTurbulence baseFrequency=".03" seed="21"/><feDisplacementMap in="SourceGraphic" scale="2.6" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
+</main>
+
+<script>
+const $=id=>document.getElementById(id), NS='http://www.w3.org/2000/svg';
+const el=(tag,a={},p)=>{const e=document.createElementNS(NS,tag);for(const k in a)e.setAttribute(k,a[k]);p&&p.appendChild(e);return e};
+
+/* ---------- bentuk morph (kotak -50..50) ---------- */
+const gear=()=>{let d='';for(let i=0;i<32;i++){const a=i/32*Math.PI*2,r=(i%4<2)?44:32;d+=(i?'L':'M')+(Math.cos(a)*r).toFixed(1)+' '+(Math.sin(a)*r).toFixed(1)}return d+'Z'};
+const SH={
+q:'M-28 -18C-28 -36 -14 -46 2 -46C20 -46 32 -34 32 -18C32 -4 22 2 14 8C10 11 9 14 9 20L-9 20C-9 8 -6 3 3 -4C10 -9 14 -12 14 -18C14 -25 9 -30 1 -30C-7 -30 -11 -25 -12 -18Z',
+bulb:'M0 -46C20 -46 34 -32 34 -14C34 0 24 6 19 16L17 24L-17 24L-19 16C-24 6 -34 0 -34 -14C-34 -32 -20 -46 0 -46ZM',
+doc:'M-30 -44L12 -44L30 -26L30 44L-30 44Z',
+play:'M-30 -42L42 0L-30 42Z',
+chat:'M-34 -36L34 -36C41 -36 44 -32 44 -25L44 10C44 17 41 21 34 21L0 21L-24 42L-19 21L-34 21C-41 21 -44 17 -44 10L-44 -25C-44 -32 -41 -36 -34 -36Z',
+lens:'M-8 -44C13 -44 28 -29 28 -8C28 0 26 6 22 11L45 34L34 45L11 22C6 26 0 28 -8 28C-29 28 -44 13 -44 -8C-44 -29 -29 -44 -8 -44Z',
+puzzle:'M-34 -24L-10 -24C-18 -44 18 -44 10 -24L34 -24L34 0C54 -8 54 28 34 20L34 44L-34 44Z',
+check:'M-44 0L-27 -17L-11 -1L29 -40L46 -23L-11 34Z',
+star:'M0 -46L13 -15L46 -12L21 10L29 43L0 25L-29 43L-21 10L-46 -12L-13 -15Z',
+rocket:'M0 -48C18 -34 22 -10 18 14L34 30L34 44L14 34L-14 34L-34 44L-34 30L-18 14C-22 -10 -18 -34 0 -48Z',
+people:'M-46 34C-46 17 -40 9 -30 5C-42 -1 -40 -22 -27 -22C-20 -22 -16 -17 -16 -11C-14 -15 -12 -17 -9 -19C-21 -28 -15 -46 0 -46C15 -46 21 -28 9 -19C12 -17 14 -15 16 -11C16 -17 20 -22 27 -22C40 -22 42 -1 30 5C40 9 46 17 46 34Z',
+home:'M0 -44L46 -4L32 -4L32 42L-32 42L-32 -4L-46 -4Z',
+gear:gear()
+};
+const N=96,PTS={};
+(()=>{const s=el('svg',{width:0,height:0,style:'position:absolute'},document.body),p=el('path',{},s);
+for(const k in SH){p.setAttribute('d',SH[k].replace(/ZM$/,'Z'));const L=p.getTotalLength();let a=[];for(let i=0;i<N;i++){const q=p.getPointAtLength(L*i/N);a.push([q.x,q.y])}
+let area=0;a.forEach((q,i)=>{const r=a[(i+1)%N];area+=q[0]*r[1]-r[0]*q[1]});if(area<0)a.reverse();
+let b=0,bv=1e9;a.forEach((q,i)=>{const v=Math.atan2(q[0],-q[1]);if(Math.abs(v)<bv){bv=Math.abs(v);b=i}});
+PTS[k]=a.slice(b).concat(a.slice(0,b))}s.remove()})();
+
+/* ---------- tata letak mahasiswa (12 orang) ---------- */
+const C=['#8CC4E8','#8FD6B4','#F08089','#C3B1EC'],G='#DCD5CC';
+const around=(cx,cy,n,r,a0=-Math.PI/4)=>[...Array(n)].map((_,i)=>[cx+Math.cos(a0+i*2*Math.PI/n)*r,cy+Math.sin(a0+i*2*Math.PI/n)*r]);
+const G3=[[70,275],[200,335],[330,275]];
+const G4=[[105,210],[295,210],[105,335],[295,335]];
+const P6=[[75,230],[200,230],[325,230],[75,330],[200,330],[325,330]];
+const L={
+rows:c=>[...Array(12)].map((_,i)=>[95+(i%4)*70,225+Math.floor(i/4)*60,c||G]),
+groups:()=>G3.flatMap((g,k)=>around(...g,4,37).map(p=>[...p,C[k]])),
+circle:c=>around(200,285,12,112,0).map((p,i)=>[p[0],p[1],c||C[Math.floor(i/4)]]),
+pairs:()=>P6.flatMap((g,k)=>[[g[0]-21,g[1],C[k%4]],[g[0]+21,g[1],C[k%4]]]),
+solo:()=>[...Array(12)].map((_,i)=>[62+(i%4)*92,205+Math.floor(i/4)*75,G]),
+home:()=>G3.flatMap(g=>around(...g,4,37).map((p,i)=>[...p,C[i]])),
+expert:()=>{const o=[];for(let g=0;g<3;g++)for(let j=0;j<4;j++){o.push([...around(...G4[j],3,31,-Math.PI/2)[g],C[j]])}return o},
+present:k=>{let n=0;return [...Array(12)].map((_,i)=>{const g=Math.floor(i/4);if(g===k)return[110+(i%4)*60,198,C[g],1.15];const j=n++;return[80+(j%4)*80,300+Math.floor(j/4)*62,C[g]]})}
+};
+/* kotak: [x,y,w,h,radius,warna,opasitas,label] */
+const T3=G3.map((g,k)=>[g[0]-22,g[1]-22,44,44,22,C[k],.22,'Tim '+'ABC'[k]]);
+const Z3=G3.map((g,k)=>[g[0]-60,g[1]-60,120,120,60,C[k],.12,'']);
+const Z4=G4.map((g,k)=>[g[0]-60,g[1]-55,120,110,28,C[k],.16,'Ahli '+(k+1)]);
+const PB=P6.map((g,k)=>[g[0]-48,g[1]-28,96,56,28,C[k%4],.14,'']);
+const SCR=(t='')=>[120,185,160,8,4,G,.5,t];
+const HOMES=[...Array(12)].map((_,i)=>[32+(i%4)*92,180+Math.floor(i/4)*75,60,52,14,'#e0892b',.13,'']);
+
+/* step: [judul,menit,deskripsi,dosen,mahasiswa,layout,kotak,bentuk,keterangan,gelembung,posisiDosen,garis] */
+const M=[
+{id:'pbl',n:'Problem-Based Learning',c:'#6FA8DC',ic:'q',tag:'Belajar berangkat dari masalah nyata',g:['analisis','diskusi'],
+info:['Mata kuliah kesehatan, hukum, teknik, pendidikan, dan ilmu sosial.','Melatih nalar, pencarian informasi, dan belajar mandiri.','Butuh masalah yang autentik dan terbuka; di awal mahasiswa bisa bingung.','Uji masalah Anda: jika jawabannya bisa disalin dari buku, buat lebih terbuka.'],
+s:[['Orientasi masalah',10,'Kelas dibuka dengan masalah nyata yang belum punya satu jawaban.','Menyajikan kasus, memancing rasa ingin tahu.','Mengamati dan mengajukan pertanyaan.','rows',[SCR()],'q','Masalah',[[1,'Kenapa bisa terjadi?']],[345,95]],
+['Organisasi tim',10,'Mahasiswa dibagi ke tim kecil dan memetakan apa yang sudah dan belum diketahui.','Membentuk tim, memastikan tugas jelas.','Membagi peran: ketua, pencatat, pencari data.','groups',T3,'people','Bagi peran',[[0,'Yang kita tahu…'],[9,'Yang perlu dicari…']],[200,200]],
+['Penyelidikan',35,'Tiap tim mengumpulkan data dan sumber untuk menguji dugaan.','Berkeliling, memberi pertanyaan pemandu, bukan jawaban.','Membaca, mencari data, berdiskusi.','groups',T3,'lens','Selidiki',[['L','Apa buktinya?'],[5,'Ketemu jurnalnya!']],[75,185]],
+['Menyajikan solusi',30,'Tim memaparkan solusi beserta alasannya, tim lain menanggapi.','Memoderasi tanya jawab.','Presentasi dan menyanggah dengan bukti.',['present',0],[SCR()],'bulb','Solusi',[[1,'Usul kami…'],[6,'Bagaimana biayanya?']],[355,135]],
+['Refleksi & evaluasi',15,'Kelas meninjau proses berpikir, bukan hanya hasil akhirnya.','Meluruskan konsep dan memberi umpan balik.','Menulis refleksi dan menilai rekan.','circle',[],'check','Refleksi',[[2,'Saya baru paham…']],[200,285]]]},
+
+{id:'pjbl',n:'Project-Based Learning',c:'#EF9B52',ic:'rocket',tag:'Menghasilkan produk nyata',g:['produk'],
+info:['Teknik, desain, informatika, bisnis, pendidikan.','Ada karya nyata untuk portofolio; melatih kerja tim dan manajemen waktu.','Perlu beberapa minggu dan pemantauan agar beban kerja merata.','Minta progres mingguan dan nilai juga kontribusi tiap anggota.'],
+unit:'minggu',
+s:[['Pertanyaan pemantik',1,'Proyek diawali pertanyaan besar, misalnya: bagaimana mengurangi sampah kampus?','Menetapkan tujuan dan rubrik.','Menggali ide dan memilih topik.','rows',[SCR()],'q','Pertanyaan besar',[[5,'Bisa kita buat apa?']],[345,95]],
+['Rancang rencana',2,'Tim menyusun desain, jadwal, dan pembagian tugas.','Menilai kelayakan rencana.','Membuat jadwal dan proposal singkat.','groups',T3,'doc','Rencana',[[1,'Minggu 3: prototipe'],['L','Realistis?']],[200,200]],
+['Kerjakan produk',8,'Tim membangun, menguji, dan memperbaiki karyanya.','Membimbing dan memantau progres.','Membuat prototipe, mengumpulkan data uji.','groups',T3,'gear','Produksi',[[4,'Uji coba gagal…'],[9,'Perbaiki lagi!']],[75,185]],
+['Pameran karya',2,'Produk dipresentasikan atau dipamerkan kepada audiens.','Mengundang penanya dan menilai.','Mendemonstrasikan produk.',['present',1],[SCR()],'rocket','Demo',[[5,'Ini produk kami!']],[355,135]],
+['Evaluasi',1,'Menilai produk, proses, dan pelajaran yang didapat.','Memberi umpan balik akhir.','Refleksi dan penilaian rekan.','circle',[],'star','Nilai & refleksi',[[10,'Lain kali kami…']],[200,285]]]},
+
+{id:'case',n:'Case Method',c:'#4DBBA3',ic:'doc',tag:'Membedah kasus, mengambil keputusan',g:['analisis','diskusi'],
+info:['Manajemen, hukum, akuntansi, kebijakan publik, keperawatan, pendidikan.','Mendekatkan teori ke praktik; partisipasi kelas tinggi.','Dosen harus piawai memandu; mahasiswa wajib membaca sebelumnya.','Siapkan 3–4 pertanyaan kunci dan beri bobot nilai pada partisipasi.'],
+s:[['Baca kasus',15,'Mahasiswa mempelajari kasus nyata dan posisi tokoh pengambil keputusan.','Membagikan kasus dan pertanyaan pemandu.','Membaca dan menandai fakta penting.','rows',[SCR()],'doc','Kasus',[[6,'Faktanya apa?']],[345,95]],
+['Analisis kelompok',25,'Kelompok merumuskan akar persoalan dan pilihan tindakan.','Mengamati diskusi.','Menyusun alternatif beserta risikonya.','groups',T3,'lens','Analisis',[[0,'Opsi A lebih murah'],[8,'Tapi berisiko']],[200,200]],
+['Debat kelas',35,'Seluruh kelas berdiskusi; keputusan tiap kelompok diadu.','Memancing pendapat berbeda dan menghubungkannya.','Berargumen dan saling menanggapi.','circle',[],'chat','Debat',[[1,'Kami pilih A'],[5,'Kami tidak setuju'],['L','Alasannya?']],[200,285],[[1,5],[5,9],[9,1]]],
+['Ambil keputusan',15,'Kelas menimbang argumen dan menetapkan rekomendasi.','Mencatat butir keputusan di papan.','Memilih dan mempertahankan keputusan.',['present',2],[SCR()],'check','Keputusan',[[9,'Rekomendasi kami…']],[355,135]],
+['Tarik konsep',10,'Pengalaman dari kasus diikat ke teori mata kuliah.','Merangkum konsep inti.','Menulis satu pelajaran utama.','rows',[SCR('Teori')],'bulb','Konsep',[[2,'Oh, ini teorinya']],[345,95]]]},
+
+{id:'flip',n:'Flipped Classroom',c:'#A28BDD',ic:'play',tag:'Materi di rumah, praktik di kelas',g:['konsep'],
+info:['Mata kuliah dengan konsep yang bisa direkam: matematika, pemrograman, sains, bahasa.','Waktu tatap muka dipakai untuk latihan dan tanya jawab.','Gagal bila mahasiswa tidak menyiapkan diri; perlu materi ringkas.','Buat video 6–10 menit dengan kuis pendek sebagai tiket masuk.'],
+s:[['Belajar di rumah',30,'Sebelum kuliah, mahasiswa menonton video atau membaca materi.','Mengunggah materi singkat.','Belajar mandiri dengan kecepatan sendiri.','solo',HOMES,'play','Video di rumah',[[1,'Jeda, ulang lagi'],[10,'Catat dulu']],[345,95]],
+['Kuis pembuka',10,'Kuis singkat memeriksa pemahaman awal.','Melihat hasil dan menemukan miskonsepsi.','Menjawab kuis.','rows',[SCR('Kuis')],'check','Cek pemahaman',[['L','Soal 3 banyak salah']],[345,95]],
+['Klarifikasi',15,'Dosen hanya menjelaskan bagian yang masih sulit.','Memberi penjelasan terarah.','Bertanya.','circle',[],'q','Tanya jawab',[[3,'Bagian ini, Pak/Bu?']],[200,285],[['L',3]]],
+['Praktik bersama',55,'Kelas dipakai untuk soal, studi kasus, atau praktikum.','Mendampingi tim yang kesulitan.','Menerapkan konsep dan saling mengajar.','groups',T3,'gear','Terapkan',[[2,'Begini caranya'],[7,'Coba lagi']],[75,185]],
+['Tindak lanjut',10,'Mahasiswa merangkum dan menerima materi berikutnya.','Memberi umpan balik dan tugas lanjutan.','Menulis exit ticket.','rows',[SCR()],'star','Exit ticket',[[9,'Sudah jelas!']],[345,95]]]},
+
+{id:'jig',n:'Jigsaw',c:'#E8707A',ic:'puzzle',tag:'Tiap orang ahli satu keping materi',g:['konsep','diskusi'],
+info:['Materi yang bisa dipecah menjadi beberapa subtopik setara.','Semua mahasiswa bertanggung jawab dan berlatih menjelaskan.','Kualitas bergantung pada kesiapan tiap "ahli".','Warna di animasi mewakili subtopik. Tutup dengan kuis individu.'],
+s:[['Kelompok asal',10,'Tiap kelompok beranggota 4, masing-masing memegang subtopik berbeda (warna).','Membagi materi menjadi 4 bagian.','Memilih bagian yang akan dikuasai.','home',Z3,'puzzle','4 keping materi',[[0,'Saya bagian 1'],[9,'Saya bagian 2']],[200,200]],
+['Kelompok ahli',25,'Anggota dengan subtopik sama berkumpul untuk mendalaminya.','Memastikan isi diskusi akurat.','Membahas dan menyiapkan cara menjelaskan.','expert',Z4,'lens','Dalami',[[0,'Intinya begini'],[7,'Contohnya?']],[200,272]],
+['Kembali & mengajar',35,'Para ahli pulang ke kelompok asal dan mengajari teman.','Berkeliling menyimak penjelasan.','Bergantian menjadi pengajar.','home',Z3,'chat','Saling mengajar',[[1,'Bagian saya…'],[6,'Lanjut, bagianku']],[200,200],[[0,1],[0,2],[0,3],[5,4],[5,6],[5,7],[10,8],[10,9],[10,11]]],
+['Kuis individu',20,'Setiap orang diuji atas seluruh subtopik.','Memberi kuis mencakup semua bagian.','Mengerjakan sendiri.','rows',[SCR('Kuis')],'check','Uji semua keping',[[5,'Aku ingat ini!']],[345,95]],
+['Rangkuman',10,'Kepingan materi disatukan menjadi gambaran utuh.','Menegaskan hubungan antar subtopik.','Melengkapi peta konsep.','circle',[],'star','Gambaran utuh',[['L','Kaitannya begini']],[200,285]]]},
+
+{id:'tbl',n:'Team-Based Learning',c:'#78B866',ic:'people',tag:'Tim tetap, kuis ganda, lalu aplikasi',g:['konsep','analisis'],
+info:['Kelas besar dengan konsep yang perlu diterapkan.','Persiapan dan akuntabilitas kuat; umpan balik cepat.','Butuh bank soal yang baik dan tim tetap selama satu semester.','Kasus aplikasi: semua tim mengerjakan soal sama dan menjawab serentak.'],
+s:[['Kuis individu (iRAT)',15,'Setelah membaca materi di rumah, tiap mahasiswa mengerjakan kuis.','Menyediakan soal pilihan ganda.','Menjawab sendiri.','rows',[SCR('iRAT')],'doc','Sendiri dulu',[[4,'Jawabanku B']],[345,95]],
+['Kuis tim (tRAT)',20,'Soal yang sama dikerjakan lagi bersama tim hingga sepakat.','Memberi umpan balik langsung.','Berdebat dan menyepakati jawaban.','groups',T3,'people','Bersama tim',[[0,'Menurutku B'],[2,'Kenapa bukan C?']],[200,200]],
+['Banding & klarifikasi',20,'Tim boleh menyanggah kunci jawaban dengan bukti.','Menjawab banding, menjelaskan bagian sulit.','Menyusun argumen banding.','circle',[],'chat','Banding',[[5,'Kami ajukan banding'],['L','Tunjukkan buktinya']],[200,285],[[5,'L']]],
+['Aplikasi tim',35,'Tim memecahkan kasus yang sama dan memilih satu jawaban.','Merancang kasus bermakna.','Menganalisis dan memutuskan.','groups',T3,'gear','Terapkan',[[5,'Pilih strategi 2']],[75,185]],
+['Jawab serentak',10,'Semua tim membuka jawaban bersamaan lalu saling membela.','Memandu perbandingan jawaban.','Menjelaskan alasan pilihan.','pairs',[],'star','Buka kartu!',[[0,'A!'],[4,'C!'],[8,'A!']],[345,95]]]},
+
+{id:'inq',n:'Inquiry / Discovery',c:'#E5B52E',ic:'lens',tag:'Bertanya, menduga, menguji',g:['analisis','produk'],
+info:['Sains, praktikum, metodologi penelitian.','Melatih cara berpikir ilmiah.','Memakan waktu; pemula perlu panduan bertahap.','Mulai dari inkuiri terbimbing sebelum inkuiri bebas.'],
+s:[['Amati fenomena',10,'Dosen menampilkan fenomena yang mengundang tanya.','Mendemonstrasikan, menahan jawaban.','Mengamati dan bertanya.','rows',[SCR()],'q','Fenomena',[[2,'Kok bisa begitu?']],[345,95]],
+['Rumuskan hipotesis',15,'Tim menyusun dugaan yang bisa diuji.','Menajamkan pertanyaan.','Menulis hipotesis dan variabel.','groups',T3,'bulb','Dugaan',[[1,'Kalau suhu naik…']],[200,200]],
+['Uji & kumpulkan data',40,'Tim merancang percobaan atau survei lalu mencatat hasil.','Menjaga keselamatan dan metode.','Bereksperimen dan mengukur.','groups',T3,'gear','Eksperimen',[[4,'Catat: 42'],[10,'Ulangi sekali lagi']],[75,185]],
+['Analisis',20,'Data dibandingkan dengan dugaan awal.','Bertanya: apa arti pola ini?','Mengolah data dan membaca pola.','pairs',PB,'lens','Cari pola',[[2,'Grafiknya naik']],[345,95]],
+['Simpulkan',15,'Temuan dibagikan, termasuk dugaan yang ternyata salah.','Menghubungkan temuan dengan teori.','Menyimpulkan dan memaparkan.',['present',1],[SCR()],'check','Kesimpulan',[[6,'Hipotesis didukung']],[355,135]]]},
+
+{id:'tps',n:'Think-Pair-Share',c:'#E87FB0',ic:'chat',tag:'Pikir, berpasangan, bagikan',g:['diskusi','konsep','singkat'],
+info:['Semua mata kuliah, termasuk kelas besar; bisa disisipkan dalam ceramah.','Mudah, murah, membuat mahasiswa pendiam ikut berbicara.','Diskusi bisa dangkal jika pertanyaannya terlalu mudah.','Beri batas waktu yang tegas dan tunjuk pasangan secara acak.'],
+s:[['Ajukan pertanyaan',2,'Satu pertanyaan terbuka ditampilkan.','Membacakan pertanyaan yang menantang.','Menyimak.','rows',[SCR('Pertanyaan')],'q','Pertanyaan',[['L','Menurut Anda, mengapa?']],[345,95]],
+['Think: pikir sendiri',3,'Hening sejenak; setiap orang menulis jawabannya.','Memberi waktu tunggu.','Berpikir dan mencatat.','solo',[],'bulb','Pikir',[[5,'Hmm…'],[2,'…']],[345,95]],
+['Pair: berpasangan',5,'Dua mahasiswa bertukar jawaban dan menyempurnakannya.','Menyimak beberapa pasangan.','Menjelaskan dan mendengarkan.','pairs',PB,'people','Berpasangan',[[0,'Kalau aku…'],[7,'Oh, menarik']],[345,95],[[0,1],[2,3],[4,5],[6,7],[8,9],[10,11]]],
+['Share: bagikan',7,'Beberapa pasangan menyampaikan hasilnya ke kelas.','Menunjuk pasangan, merangkai jawaban.','Berbagi dan menanggapi.','circle',[],'chat','Bagikan',[[0,'Kami sepakat…'],[6,'Tambahan dari kami']],[200,285]],
+['Penegasan',3,'Dosen merangkum jawaban dan meluruskan yang keliru.','Menyimpulkan.','Memperbaiki catatan.','rows',[SCR()],'check','Simpulan',[[1,'Paham!']],[345,95]]]}
+];
+
+/* ---------- elemen panggung ---------- */
+const SKIN=['#f6d5bd','#eabb96','#cf9a74'],INK='#2B272C';
+const HAIR=['M-9.5 -11.5Q-8 -24 2 -20.5Q11 -19 9.5 -10.5Q0 -14 -9.5 -11.5Z',
+'M-10.5 0Q-14 -23 0 -22.5Q14 -23 10.5 0L7 -2Q11 -16 0 -16.5Q-11 -16 -7 -2Z',
+'M-9 -15L-7.5 -23H7.5L9 -15Q0 -18 -9 -15Z'],HC=['#4a3f46','#b9a7d9','#2B272C'];
+const ARM=['M-9 5L-17 14M9 5L17 14','M-9 5L-17 14M9 5L19 -8'];
+function person(p,boss,i=0){const g=el('g',{},p),u=el('g',boss?{transform:'scale(1.22)'}:{},g),
+o={class:'l',pathLength:1,stroke:INK,'stroke-width':1.8,'stroke-linecap':'round','stroke-linejoin':'round'},
+P=(d,f)=>el('path',{...o,d,fill:f||'none'},u);
+const arm=P(ARM[0]);
+const b=P('M-12 18Q-11 0 0 0T12 18Z','#fff');
+el('circle',{...o,cy:-10,r:9.5,fill:SKIN[i%3]},u);
+const h=boss?0:i%3;P(HAIR[h],HC[h]);
+el('circle',{cx:-3.2,cy:-9.5,r:1.3,fill:INK},u);el('circle',{cx:3.2,cy:-9.5,r:1.3,fill:INK},u);P('M-3 -5.5Q0 -2.5 3 -5.5');
+if(boss){P('M-5.5 -10.5a2.6 2.6 0 105.2 0a2.6 2.6 0 10-5.2 0M.3 -10.5a2.6 2.6 0 105.2 0a2.6 2.6 0 10-5.2 0');
+el('rect',{x:-22,y:23,width:44,height:16,rx:6,fill:'#fbe3a1',stroke:INK,'stroke-width':1.8},g);const t=el('text',{y:35,'font-size':13},g);t.textContent='Dosen';t.style.fill=INK}
+return{g,b,arm}}
+const stu=[...Array(12)].map((_,i)=>person($('gStu'),false,i)),dos=person($('gStu'),true);
+const boxes=[...Array(12)].map(()=>{const g=el('g',{},$('gBox')),r=el('rect',{},g),t=el('text',{'font-size':12,'font-weight':600},g);return{r,t}});
+
+const rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+function state(m,i){const s=m.s[i],ly=Array.isArray(s[5])?L[s[5][0]](s[5][1]):L[s[5]]();
+const bx=[...Array(12)].map((_,k)=>{const b=s[6][k];return b?{v:[b[0],b[1],b[2],b[3],b[4],b[6]],c:rgb(b[5]),t:b[7]}:{v:[200,240,0,0,0,0],c:rgb(G),t:''}});
+return{s:ly.map(p=>[p[0],p[1],p[3]||1,...rgb(p[2])]),d:[...s[10]],bx,pts:PTS[s[7]],
+sh:[200,70,.75],col:rgb(m.c),q:s[7]==='q'?1:0,cap:s[8],capY:134,dA:1}}
+const lerp=(a,b,t)=>a+(b-a)*t, mix=(a,b,t)=>a.map((v,i)=>lerp(v,b[i],t)), css=c=>'rgb('+c.map(Math.round)+')';
+function blend(a,b,t){return{s:a.s.map((p,i)=>mix(p,b.s[i],Math.max(0,Math.min(1,t*1.35-i*.03)))),d:mix(a.d,b.d,t),
+bx:a.bx.map((x,i)=>({v:mix(x.v,b.bx[i].v,t),c:mix(x.c,b.bx[i].c,t),t:t<.5?x.t:b.bx[i].t})),
+pts:a.pts.map((p,i)=>mix(p,b.pts[i],t)),sh:mix(a.sh,b.sh,t),col:mix(a.col,b.col,t),q:lerp(a.q,b.q,t),cap:t<.5?a.cap:b.cap,capY:lerp(a.capY,b.capY,t),dA:Math.abs(1-2*t)}}
+
+let cur=null,from,to,t0=0,dur=1100,mi=0,si=0,playing=true,elapsed=0,speed=1,last=0;
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function draw(S,now){
+const bob=calm?0:1;
+S.s.forEach((p,i)=>{const y=p[1]+Math.sin(now/420+i*1.7)*1.8*bob;stu[i].g.setAttribute('transform',`translate(${p[0]} ${y}) scale(${p[2]})`);stu[i].b.setAttribute('fill',css(p.slice(3)))});
+dos.g.setAttribute('transform',`translate(${S.d[0]} ${S.d[1]})`);dos.b.setAttribute('fill','#e0892b');
+S.bx.forEach((b,i)=>{const[x,y,w,h,r,o]=b.v,e=boxes[i];Object.entries({x,y,width:w,height:h,rx:r,fill:css(b.c),'fill-opacity':Math.min(o*2.4,.75),stroke:'#2B272C','stroke-width':1.8,'stroke-opacity':o>.02?.75:0}).forEach(([k,v])=>e.r.setAttribute(k,v));
+e.t.textContent=o>.05?b.t:'';e.t.setAttribute('x',x+w/2);
+const tim=b.t.startsWith('Tim');e.t.setAttribute('y',tim?y+h/2+4:h<12?y-6:y+h+13);e.t.setAttribute('opacity',S.dA)});
+$('gShape').setAttribute('transform',`translate(${S.sh[0]} ${S.sh[1]+Math.sin(now/700)*2.5*bob}) scale(${S.sh[2]})`);
+$('morph').setAttribute('d','M'+S.pts.map(p=>p[0].toFixed(1)+' '+p[1].toFixed(1)).join('L')+'Z');
+['ring','halo'].forEach(id=>$(id).setAttribute('fill',css(S.col)));$('qdot').setAttribute('opacity',S.q);
+$('cap').textContent=S.cap;$('cap').setAttribute('x',200);$('cap').setAttribute('y',S.capY+3);$('cap').setAttribute('opacity',S.dA);const w=S.cap.length*7.8+26;$('pill').setAttribute('x',200-w/2);$('pill').setAttribute('width',w)}
+
+const who=w=>w==='L'?cur.d:cur.s[w];
+function overlay(now,k){ /* gelembung & garis, muncul setelah gerakan selesai */
+const s=M[mi].s[si],gl=$('gLink'),gb=$('gBub');
+const links=s[11]||[];
+while(gl.children.length>links.length)gl.lastChild.remove();
+links.forEach(([a,b],i)=>{const l=gl.children[i]||el('line',{'stroke-width':2.5,'stroke-dasharray':'5 7','stroke-linecap':'round'},gl),A=who(a),B=who(b);
+Object.entries({x1:A[0],y1:A[1],x2:B[0],y2:B[1],stroke:M[mi].c,opacity:k*.75,'stroke-dashoffset':calm?0:-now/45}).forEach(([n,v])=>l.setAttribute(n,v))});
+const gr=$('gRing'),talk=s[9].map(b=>b[0]);while(gr.children.length>talk.length)gr.lastChild.remove();
+talk.forEach((w,i)=>{const c=gr.children[i]||el('ellipse',{rx:21,ry:7,fill:'none','stroke-width':2.5},gr),p=who(w),q=calm?0:(now/900+i*.3)%1;
+Object.entries({cx:p[0],cy:p[1]+17,stroke:M[mi].c,opacity:k*(1-q*.7),transform:''}).forEach(([n,v])=>c.setAttribute(n,v));c.setAttribute('rx',17+q*9);c.setAttribute('ry',5+q*3)});
+stu.forEach((p,i)=>p.arm.setAttribute('d',ARM[k>0&&talk.includes(i)?1:0]));dos.arm.setAttribute('d',ARM[k>0&&talk.includes('L')?1:0]);
+const placed=[];
+s[9].forEach(([w,text],i)=>{const g=gb.children[i],p=who(w),wd=g._w,x=Math.max(wd/2+4,Math.min(396-wd/2,p[0]));let y=Math.max(w==='L'?16:154,p[1]-36),dir=w==='L'?-27:27;if(s[5]==='groups'&&w!=='L'&&(w%4===1||w%4===2))y=p[1]+34;
+while(placed.some(q=>Math.abs(q[1]-y)<26&&Math.abs(q[0]-x)<(q[2]+wd)/2))y+=dir;placed.push([x,y,wd]);
+const o=Math.max(0,Math.min(1,k*2-i*.5));
+const hw=wd/2,tx=Math.max(-hw+14,Math.min(hw-14,p[0]-x)),up=y>p[1];
+g.firstChild.setAttribute('d',up?`M${-hw} -13H${tx-6}L${tx} -21L${tx+6} -13H${hw}V13H${-hw}Z`:`M${-hw} -13H${hw}V13H${tx+6}L${tx} 21L${tx-6} 13H${-hw}Z`);g.setAttribute('transform',`translate(${x} ${y+(1-o)*8})`);g.setAttribute('opacity',o)})}
+function bubbles(){const gb=$('gBub');gb.textContent='';M[mi].s[si][9].forEach(([,text])=>{const g=el('g',{opacity:0},gb),bg=el('path',{fill:'#fff',stroke:'#2B272C','stroke-width':2,'stroke-linejoin':'round'},g),t=el('text',{y:5,'font-size':15},g);t.textContent=text;
+g._w=(t.getComputedTextLength()||text.length*7)+18})}
+
+const STEP=6500;
+function go(i,instant){const m=M[mi];si=(i+m.s.length)%m.s.length;const s=m.s[si];
+to=state(m,si);from=cur||to;t0=performance.now();dur=instant||calm?1:1100;elapsed=0;
+bubbles();$('gLink').textContent='';$('gRing').textContent='';
+const u=m.unit||'menit';for(const id of['morph','halo']){const e=$(id);e.classList.remove('l');void e.getBoundingClientRect();e.classList.add('l')}$('scene').classList.add('draw');const cd=document.querySelector('.card');cd.scrollTop=0;cd.classList.remove('in');void cd.offsetWidth;cd.classList.add('in');
+$('stime').textContent=`Tahap ${si+1}/${m.s.length} · ${s[1]} ${u}`;
+$('stitle').textContent=s[0];$('sdesc').textContent=s[2];$('sd').textContent=s[3];$('sm').textContent=s[4];
+[...$('steps').children].forEach((b,k)=>k===si?b.setAttribute('aria-current','step'):b.removeAttribute('aria-current'));
+[...$('flow').children].forEach((li,k)=>{const b=li.firstChild;k===si?b.setAttribute('aria-current','step'):b.removeAttribute('aria-current')})}
+function setPlay(v){playing=v;$('play').innerHTML=`<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="${v?'M7 5h3v14H7zM14 5h3v14h-3z':'M8 5l11 7-11 7z'}"/></svg>${v?'Jeda':'Putar'}`}
+function frame(now){const dt=Math.min(100,now-last);last=now;
+if(!$('sim').hidden&&to&&$('shade').hidden){const t=Math.min(1,(now-t0)/dur),e=t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+cur=t<1?blend(from,to,e):to;draw(cur,now);
+if(playing&&t>=1){elapsed+=dt*speed;if(elapsed>=STEP){if(si<M[mi].s.length-1)go(si+1);else{elapsed=STEP;setPlay(false)}}}
+overlay(now,Math.max(0,Math.min(1,(now-t0-dur*.8)/600)));
+[...$('steps').children].forEach((b,k)=>b.style.setProperty('--p',(k<si?100:k>si?0:playing?Math.min(100,elapsed/STEP*100):100)+'%'))}
+requestAnimationFrame(frame)}
+
+/* ---------- navigasi ---------- */
+function open(i){mi=i;const m=M[i];cur=null;
+$('home').hidden=true;$('sim').hidden=false;$('sim').style.setProperty('--c',m.c);
+$('mname').textContent=m.n;$('mtag').textContent=m.tag;$('shade').hidden=true;
+$('steps').textContent='';$('flow').textContent='';
+m.s.forEach((s,k)=>{const b=document.createElement('button');b.innerHTML=`<i></i><span>${k+1}</span>`;b.title=s[0];b.setAttribute('aria-label','Tahap '+(k+1)+': '+s[0]);b.onclick=()=>{setPlay(false);go(k)};$('steps').appendChild(b)});
+$('flow').innerHTML=stepList(m);bindList($('flow'));
+setPlay(!calm);go(0,true)}
+const stepList=m=>m.s.map((s,k)=>`<li><button><b>${k+1}</b><span>${s[0]}</span><small>${s[1]} ${m.unit||'mnt'}</small></button></li>`).join('');
+const bindList=box=>box.querySelectorAll('button').forEach((b,k)=>b.onclick=()=>{$('shade').hidden=true;setPlay(false);go(k)});
+function tab(n){const m=M[mi],p=$('pane');[...$('tabs').children].forEach((b,k)=>b.setAttribute('aria-selected',k===n));
+const dl=(h,i)=>`<dl>${h.map((t,k)=>`<dt>${t}</dt><dd>${m.info[i+k]}</dd>`).join('')}</dl>`;
+const tot=m.s.reduce((a,s)=>a+s[1],0);
+p.innerHTML=n===0?dl(['Cocok untuk','Kekuatan'],0):n===1?dl(['Tantangan','Tips mengajar'],2):`<ol>${stepList(m)}</ol><p class="time">Contoh total: ${tot} ${m.unit||'menit'}${m.id==='flip'?' (termasuk 30 menit di rumah)':''}</p>`;
+if(n===2)bindList(p);p.scrollTop=0}
+['Kapan dipakai','Tips','Alur & waktu'].forEach((n,k)=>{const b=document.createElement('button');b.textContent=n;b.setAttribute('role','tab');b.onclick=()=>tab(k);$('tabs').appendChild(b)});
+$('guide').onclick=()=>{$('shade').hidden=false;tab(0);$('close').focus()};
+$('close').onclick=()=>$('shade').hidden=true;
+$('shade').onclick=e=>{if(e.target===$('shade'))$('shade').hidden=true};
+let sx=null;$('scene').addEventListener('pointerdown',e=>sx=e.clientX);
+$('scene').addEventListener('pointerup',e=>{if(sx!==null&&Math.abs(e.clientX-sx)>45)$(e.clientX<sx?'next':'prev').click();sx=null});
+function route(){const i=M.findIndex(m=>'#'+m.id===location.hash);if(i>=0)open(i);else{$('sim').hidden=true;$('home').hidden=false}}
+
+const I={back:'M15 5l-7 7 7 7',prev:'M15 6l-6 6 6 6',next:'M9 6l6 6-6 6',close:'M6 6l12 12M18 6L6 18',
+book:'M12 6c-2-1.5-5-2-8-1v13c3-1 6-.5 8 1 2-1.5 5-2 8-1V5c-3-1-6-.5-8 1zM12 6v13',
+full:'M8 4H4v4M16 4h4v4M8 20H4v-4M16 20h4v-4',
+sun:'M12 8a4 4 0 100 8 4 4 0 000-8zM12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M19 5l-1.5 1.5M6.5 17.5L5 19',
+moon:'M20 14.5A8 8 0 019.5 4a8 8 0 1010.500000 10.5z'};
+const ico=n=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="${I[n]}"/></svg>`;
+[['back','back'],['prev','prev'],['next','next'],['close','close'],['guide','book'],['full','full']].forEach(([id,n])=>$(id).innerHTML=ico(n));
+if(document.fullscreenEnabled&&matchMedia('(min-width:860px)').matches){$('full').hidden=false;$('full').onclick=()=>{try{const p=document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();p.catch(()=>{$('full').hidden=true})}catch(e){$('full').hidden=true}}}
+const PV={pbl:['groups',T3],pjbl:['present',[SCR()]],case:['circle',[]],flip:['solo',HOMES],jig:['expert',Z4],tbl:['home',Z3],inq:['rows',[SCR()]],tps:['pairs',PB]};
+function preview(m){const[k,bx]=PV[m.id],pts=k==='present'?L.present(1):L[k](k==='circle'||k==='rows'?m.c:undefined);
+return`<svg class="pv" viewBox="20 135 360 285" aria-hidden="true">${bx.map(x=>`<rect x="${x[0]}" y="${x[1]}" width="${x[2]}" height="${x[3]}" rx="${x[4]}" fill="${m.c}" fill-opacity=".3" stroke="#2B272C" stroke-width="4"/>`).join('')}${pts.map((p,i)=>`<circle cx="${p[0]}" cy="${p[1]}" r="15" fill="${C[i%4]}" stroke="#2B272C" stroke-width="5"/>`).join('')}<circle cx="200" cy="${k==='circle'?285:155}" r="17" fill="#fbe3a1" stroke="#2B272C" stroke-width="5"/></svg>`}
+M.forEach((m,i)=>{const b=document.createElement('button');b.className='mc';b.style.setProperty('--c',m.c);
+b.style.animationDelay=i*45+'ms';b.innerHTML=preview(m)+`<svg class="ic" viewBox="-52 -52 104 104" fill="#fff" aria-hidden="true"><path d="${SH[m.ic].replace(/ZM$/,'Z')}"/>${m.ic==='q'?'<circle cy="36" r="9"/>':''}</svg><b>${m.n}</b><span>${m.tag}</span>`;
+b.onclick=()=>{location.hash=m.id;route()};$('menu').appendChild(b)});
+[['','Semua'],['analisis','Analisis masalah'],['produk','Membuat karya'],['konsep','Paham konsep'],['diskusi','Aktif diskusi'],['singkat','Waktu singkat']].forEach(([k,n],i)=>{const b=document.createElement('button');b.className='chip';b.textContent=n;b.setAttribute('aria-pressed',i===0);
+b.onclick=()=>{[...$('chips').children].forEach(c=>c.setAttribute('aria-pressed',c===b));[...$('menu').children].forEach((c,j)=>c.classList.toggle('dim',!!k&&!M[j].g.includes(k)))};$('chips').appendChild(b)});
+
+$('back').onclick=()=>{location.hash='menu';route()};
+$('prev').onclick=()=>{setPlay(false);go(si-1)};
+$('next').onclick=()=>{setPlay(false);go(si+1)};
+$('play').onclick=()=>{if(!playing&&si===M[mi].s.length-1&&elapsed>=STEP)go(0);setPlay(!playing)};
+$('speed').onclick=()=>{speed=speed===1?1.5:speed===1.5?.6:1;$('speed').textContent=speed+'×'};
+addEventListener('keydown',e=>{if($('sim').hidden)return;if(e.key==='Escape')$('shade').hidden=true;if(!$('shade').hidden)return;if(e.key==='ArrowRight')$('next').click();if(e.key==='ArrowLeft')$('prev').click()});
+addEventListener('hashchange',route);
+route();requestAnimationFrame(frame);
+if(!calm){let w=0;setInterval(()=>{w=(w+1)%3;document.querySelectorAll('.wob').forEach(e=>e.setAttribute('filter',`url(#f${w+1})`))},160)}
+document.fonts&&document.fonts.ready.then(()=>{if(!$('sim').hidden)bubbles()});
+</script>
+</body>
+</html>
